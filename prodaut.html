@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos Indústria - Armazém Moderno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+
+  <!-- canonical header (from index.html) -->
+  <header class="header-main sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between py-4">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg">AI</span>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-gray-800">Armazém Industrial</h1>
+            <p class="text-sm text-gray-600">Produtos Industriais & Automóvel</p>
+          </div>
+        </a>
+
+        <div class="flex-1 max-w-2xl mx-8">
+          <div class="relative">
+            <input id="search" type="text" placeholder="Pesquisar produtos, referências..." class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button id="menu-toggle" class="lg:hidden text-gray-600 hover:text-blue-600 p-2" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+          <a href="login.html" class="flex items-center space-x-2 text-gray-600 hover:text-blue-600">
+            <i class="fas fa-user"></i>
+            <span class="hidden lg:inline">Conta</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-contact border-t border-blue-400">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between">
+          <div class="hidden lg:flex items-center space-x-1 relative main-menu" id="desktop-menu">
+            <a href="index.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Home</a>
+            <a href="prodaut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Automóveis</a>
+            <a href="prodind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Indústria</a>
+            <a href="cataut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Automóvel</a>
+            <a href="catind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Indústria</a>
+            <a href="sobre.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Sobre</a>
+            <a href="contatos.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Contacto</a>
+          </div>
+
+          <div class="lg:hidden">
+            <div id="mobile-menu" class="hidden absolute left-0 top-full w-full bg-gray-800 text-white z-50">
+              <div class="px-4 py-3 border-b border-gray-700">
+                <a href="index.html" class="block py-2">Home</a>
+                <a href="prodaut.html" class="block py-2">Produtos Automóveis</a>
+                <a href="prodind.html" class="block py-2">Produtos Indústria</a>
+                <a href="cataut.html" class="block py-2">Catálogos Automóvel</a>
+                <a href="catind.html" class="block py-2">Catálogos Indústria</a>
+                <a href="sobre.html" class="block py-2">Sobre</a>
+                <a href="contatos.html" class="block py-2">Contacto</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow py-8">
+    <div class="container mx-auto px-4">
+      <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Produtos Automóveis</h1>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" id="auto-categories">
+          <!-- Marcas serão carregadas dinamicamente -->
+          <a href="subproaut.html?marca=alfa-romeo" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/alfa-romeo.png" alt="Alfa Romeo" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=AUDI&codigo=AUDI" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/audi.png" alt="Audi" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=austin" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-green-600">
+            <img src="img/logos/austin.png" alt="Austin" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=autobianchi" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-blue-600">
+            <img src="img/logos/autobianchi.png" alt="Autobianchi" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=bedford" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-gray-600">
+            <img src="img/logos/bedford.png" alt="Bedford" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=BMW&codigo=BMW" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-500">
+            <img src="img/logos/bmw.png" alt="BMW" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=chevrolet" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-yellow-600">
+            <img src="img/logos/chevrolet.png" alt="Chevrolet" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=chrysler" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-purple-600">
+            <img src="img/logos/chrysler.png" alt="Chrysler" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=citroen" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/citroen.png" alt="Citroën" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=cupra" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-orange-600">
+            <img src="img/logos/cupra.png" alt="Cupra" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=dacia" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-700">
+            <img src="img/logos/dacia.png" alt="Dacia" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=daewoo" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-600">
+            <img src="img/logos/daewoo.png" alt="Daewoo" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=daf" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/daf.png" alt="DAF" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=daihatsu" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-green-500">
+            <img src="img/logos/daihatsu.png" alt="Daihatsu" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=datsun" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-700">
+            <img src="img/logos/datsun.png" alt="Datsun" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=dodge" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/dodge.png" alt="Dodge" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=ds" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-gray-700">
+            <img src="img/logos/ds.png" alt="DS" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=fiat" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/fiat.png" alt="Fiat" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=FORD&codigo=FORD" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-800">
+            <img src="img/logos/ford.png" alt="Ford" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=honda" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/honda.png" alt="Honda" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=hyundai" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-600">
+            <img src="img/logos/hyundai.png" alt="Hyundai" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=jaguar" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-green-700">
+            <img src="img/logos/jaguar.png" alt="Jaguar" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=jeep" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-yellow-600">
+            <img src="img/logos/jeep.png" alt="Jeep" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=kia" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/kia.png" alt="Kia" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=lancia" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-600">
+            <img src="img/logos/lancia.png" alt="Lancia" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=land-rover" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-green-700">
+            <img src="img/logos/land-rover.png" alt="Land Rover" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=mazda" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/mazda.png" alt="Mazda" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=mercedes" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-gray-600">
+            <img src="img/logos/mercedes.png" alt="Mercedes-Benz" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=mini" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-green-600">
+            <img src="img/logos/mini.png" alt="Mini" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=mitsubishi" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/mitsubishi.png" alt="Mitsubishi" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=nissan" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/nissan.png" alt="Nissan" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=opel" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-yellow-500">
+            <img src="img/logos/opel.png" alt="Opel" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=PEUGEOT&codigo=PEUGEOT" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-600">
+            <img src="img/logos/peugeot.png" alt="Peugeot" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=porsche" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/porsche.png" alt="Porsche" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=renault" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-yellow-500">
+            <img src="img/logos/renault.png" alt="Renault" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=seat" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/seat.png" alt="Seat" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=skoda" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 text-center border-l-4 border-green-600">
+            <img src="img/logos/skoda.png" alt="Škoda" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=smart" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-500">
+            <img src="img/logos/smart.png" alt="Smart" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=subaru" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-700">
+            <img src="img/logos/subaru.png" alt="Subaru" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=suzuki" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-500">
+            <img src="img/logos/suzuki.png" alt="Suzuki" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=toyota" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-red-600">
+            <img src="img/logos/toyota.png" alt="Toyota" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=volvo" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-600">
+            <img src="img/logos/volvo.png" alt="Volvo" class="h-16 w-auto mx-auto mb-2">
+          </a>
+          <a href="subproaut.html?marca=VW&codigo=VW" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duração-300 text-center border-l-4 border-blue-700">
+            <img src="img/logos/volkswagen.png" alt="Volkswagen" class="h-16 w-auto mx-auto mb-2">
+          </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-main mt-auto bg-gray-800 text-white">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div><h3 class="text-xl font-bold mb-4">Armazém Industrial</h3><p class="text-gray-300 mb-4">Especialistas em produtos industriais e automação.</p></div>
+        <div><h4 class="text-lg font-semibold text-white mb-4">Produtos</h4><ul class="space-y-2 text-gray-300"><li><a href="prodind.html" class="hover:text-white">Produtos Industriais</a></li><li><a href="prodaut.html" class="hover:text-white">Automação Industrial</a></li></ul></div>
+        <div><h4 class="text-lg font-semibold text-white mb-4">Empresa</h4><ul class="space-y-2 text-gray-300"><li><a href="sobre.html" class="hover:text-white">Sobre Nós</a></li><li><a href="contatos.html" class="hover:text-white">Contactos</a></li></ul></div>
+        <div><h4 class="text-lg font-semibold text-white mb-4">Contactos</h4><div class="space-y-3 text-gray-300"><div class="flex items-center"><i class="fas fa-map-marker-alt mr-3 text-blue-400"></i><span>Rua da Indústria, 123<br>3800-123 Aveiro</span></div></div></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mega.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Armazém Industrial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-50">
+  <div class="w-full max-w-md bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold mb-4">Entrar na sua conta</h2>
+  <form id="login-form" action="#" method="POST" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" name="email" required class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" name="password" required class="mt-1 block w-full border border-gray-300 rounded-md p-2">
+      </div>
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox"> Lembrar-me</label>
+        <a href="#" class="text-sm text-blue-600">Esqueceu a password?</a>
+      </div>
+      <div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    window.PUBLIC_API_URL = 'http://localhost:3000/api';
+  </script>
+  <script src="js/api-client.js"></script>
+  <script>
+    const form = document.getElementById('login-form');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const email = form.querySelector('input[name="email"]').value.trim();
+      const password = form.querySelector('input[name="password"]').value;
+      try{
+        const { user } = await window.api.login(email, password);
+        // Redirect after login
+        window.location.href = 'index.html';
+      }catch(err){
+        alert('Falha no login: ' + (err.message||'Verifique credenciais'));
+      }
+    });
+  </script>
+</body>
+</html>

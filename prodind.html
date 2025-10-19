@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos Indústria - Armazém Moderno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+
+  <!-- canonical header (from index.html) -->
+  <header class="header-main sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between py-4">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg">AI</span>
+          </div>
+          <div>
+              <h1 class="text-2xl font-bold text-gray-800">Armazém Industrial</h1>
+              <p class="text-sm text-gray-600">Produtos Industriais & Automóvel</p>
+          </div>
+        </a>
+
+        <div class="flex-1 max-w-2xl mx-8">
+          <div class="relative">
+            <input id="search" type="text" placeholder="Pesquisar produtos, referências..." class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button id="menu-toggle" class="lg:hidden text-gray-600 hover:text-blue-600 p-2" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+          <a href="login.html" class="flex items-center space-x-2 text-gray-600 hover:text-blue-600">
+            <i class="fas fa-user"></i>
+            <span class="hidden lg:inline">Conta</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-contact border-t border-blue-400">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between">
+          <div class="hidden lg:flex items-center space-x-1 relative main-menu" id="desktop-menu">
+            <a href="index.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Home</a>
+            <a href="prodaut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Automóveis</a>
+            <a href="prodind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Indústria</a>
+            <a href="cataut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Automóvel</a>
+            <a href="catind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Indústria</a>
+            <a href="sobre.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Sobre</a>
+            <a href="contatos.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Contacto</a>
+          </div>
+
+          <div class="lg:hidden">
+            <div id="mobile-menu" class="hidden absolute left-0 top-full w-full bg-gray-800 text-white z-50">
+              <div class="px-4 py-3 border-b border-gray-700">
+                <a href="index.html" class="block py-2">Home</a>
+                <a href="prodaut.html" class="block py-2">Produtos Automóveis</a>
+                <a href="prodind.html" class="block py-2">Produtos Indústria</a>
+                <a href="cataut.html" class="block py-2">Catálogos Automóvel</a>
+                <a href="catind.html" class="block py-2">Catálogos Indústria</a>
+                <a href="sobre.html" class="block py-2">Sobre</a>
+                <a href="contatos.html" class="block py-2">Contacto</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow py-8">
+    <div class="container mx-auto px-4">
+      <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Produtos Industriais</h1>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="industry-categories">
+          <a href="subprodind.html?categoria=abracadeiras" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-blue-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-compress text-blue-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Abraçadeiras</h3>
+            </div>
+            <p class="text-xs text-gray-600">Abraçadeiras para diversas aplicações industriais</p>
+          </a>
+          <a href="subprodind.html?categoria=acessorios-rega-jardim" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-green-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-seedling text-green-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Acessórios de Rega e Jardim</h3>
+            </div>
+            <p class="text-xs text-gray-600">Produtos para rega e jardinagem</p>
+          </a>
+          <a href="subprodind.html?categoria=acessorios-tubos" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-purple-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-puzzle-piece text-purple-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Acessórios para Tubos</h3>
+            </div>
+            <p class="text-xs text-gray-600">Acessórios e conexões para sistemas de tubagem</p>
+          </a>
+          <a href="subprodind.html?categoria=anilhas-orings" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-red-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-circle text-red-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Anilhas e O-Rings</h3>
+            </div>
+            <p class="text-xs text-gray-600">Anilhas e vedantes circulares</p>
+          </a>
+          <a href="subprodind.html?categoria=apoios-antivibratorios" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-orange-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-wave-square text-orange-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Apoios Anti-vibratórios</h3>
+            </div>
+            <p class="text-xs text-gray-600">Sistemas de amortecimento e isolamento</p>
+          </a>
+          <a href="subprodind.html?categoria=arrumacao" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-indigo-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-box text-indigo-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Arrumação</h3>
+            </div>
+            <p class="text-xs text-gray-600">Soluções de arrumação e organização</p>
+          </a>
+          <a href="subprodind.html?categoria=artigos-sanitarios" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-blue-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-toilet text-blue-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Artigos Sanitários</h3>
+            </div>
+            <p class="text-xs text-gray-600">Produtos para instalações sanitárias</p>
+          </a>
+          <a href="subprodind.html?categoria=baldes-contentores" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-gray-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-bucket text-gray-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Baldes e Contentores</h3>
+            </div>
+            <p class="text-xs text-gray-600">Recipientes e contentores industriais</p>
+          </a>
+          <a href="subprodind.html?categoria=batentes" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-yellow-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-stop text-yellow-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Batentes</h3>
+            </div>
+            <p class="text-xs text-gray-600">Batentes e topes de proteção</p>
+          </a>
+          <a href="subprodind.html?categoria=cintas" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-green-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-tape text-green-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Cintas</h3>
+            </div>
+            <p class="text-xs text-gray-600">Cintas de fixação e amarração</p>
+          </a>
+          <a href="subprodind.html?categoria=colas" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-red-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-droplet text-red-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Colas</h3>
+            </div>
+            <p class="text-xs text-gray-600">Adesivos e colas industriais</p>
+          </a>
+          <a href="subprodind.html?categoria=elasticos" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-purple-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-expand-arrows-alt text-purple-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Elásticos</h3>
+            </div>
+            <p class="text-xs text-gray-600">Produtos elásticos industriais</p>
+          </a>
+          <a href="subprodind.html?categoria=equipamento-vestuario" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-orange-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-hard-hat text-orange-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Equipamento e Vestuário</h3>
+            </div>
+            <p class="text-xs text-gray-600">EPI e vestuário de trabalho</p>
+          </a>
+          <a href="subprodind.html?categoria=espumas" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-blue-700">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-cloud text-blue-700 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Espumas</h3>
+            </div>
+            <p class="text-xs text-gray-600">Espumas técnicas e isolantes</p>
+          </a>
+          <a href="subprodind.html?categoria=fitas-adesivas" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-indigo-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-tape text-indigo-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Fitas Adesivas</h3>
+            </div>
+            <p class="text-xs text-gray-600">Fitas adesivas industriais</p>
+          </a>
+          <a href="subprodind.html?categoria=folha-borracha" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-red-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-square text-red-500 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Folha de Borracha</h3>
+            </div>
+            <p class="text-xs text-gray-600">Folhas e chapas de borracha</p>
+          </a>
+          <a href="subprodind.html?categoria=lamelas" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-green-700">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-layer-group text-green-700 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Lamelas</h3>
+            </div>
+            <p class="text-xs text-gray-600">Lamelas de vedação e proteção</p>
+          </a>
+          <a href="subprodind.html?categoria=lubrificantes" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-yellow-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-oil-can text-yellow-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Lubrificantes</h3>
+            </div>
+            <p class="text-xs text-gray-600">Óleos e lubrificantes industriais</p>
+          </a>
+          <a href="subprodind.html?categoria=manipulos" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-gray-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-hand text-gray-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Manípulos</h3>
+            </div>
+            <p class="text-xs text-gray-600">Punhos e manípulos ergonómicos</p>
+          </a>
+          <a href="subprodind.html?categoria=parafusos-rebites" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-blue-800">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-screwdriver text-blue-800 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Parafusos e Rebites</h3>
+            </div>
+            <p class="text-xs text-gray-600">Elementos de fixação</p>
+          </a>
+          <a href="subprodind.html?categoria=pavimentos-revestimentos" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-purple-700">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-home text-purple-700 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Pavimentos e Revestimentos</h3>
+            </div>
+            <p class="text-xs text-gray-600">Soluções de pavimentação</p>
+          </a>
+          <a href="subprodind.html?categoria=plasticos-tecnicos" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-cyan-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-atom text-cyan-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Plásticos Técnicos</h3>
+            </div>
+            <p class="text-xs text-gray-600">Materiais plásticos especializados</p>
+          </a>
+          <a href="subprodind.html?categoria=ponteiras-tacos" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-teal-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-dot-circle text-teal-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Ponteiras e Tacos</h3>
+            </div>
+            <p class="text-xs text-gray-600">Ponteiras de proteção e acabamento</p>
+          </a>
+          <a href="subprodind.html?categoria=rodas-afins" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-pink-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-circle-dot text-pink-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Rodas e Afins</h3>
+            </div>
+            <p class="text-xs text-gray-600">Rodas e componentes de rodagem</p>
+          </a>
+          <a href="subprodind.html?categoria=rodizios" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-lime-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-dolly text-lime-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Rodízios</h3>
+            </div>
+            <p class="text-xs text-gray-600">Rodízios industriais e comerciais</p>
+          </a>
+          <a href="subprodind.html?categoria=sacos-mangas-plasticas" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-emerald-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-shopping-bag text-emerald-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Sacos e Mangas Plásticas</h3>
+            </div>
+            <p class="text-xs text-gray-600">Embalagens plásticas flexíveis</p>
+          </a>
+          <a href="subprodind.html?categoria=sinalizacao" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-amber-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-exclamation-triangle text-amber-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Sinalização</h3>
+            </div>
+            <p class="text-xs text-gray-600">Produtos de sinalização e segurança</p>
+          </a>
+          <a href="subprodind.html?categoria=tapetes" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-rose-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-square text-rose-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Tapetes</h3>
+            </div>
+            <p class="text-xs text-gray-600">Tapetes industriais e antiderrapantes</p>
+          </a>
+          <a href="subprodind.html?categoria=tarugos-borracha" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-slate-600">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-cube text-slate-600 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Tarugos de Borracha</h3>
+            </div>
+            <p class="text-xs text-gray-600">Tarugos e blocos de borracha</p>
+          </a>
+          <a href="subprodind.html?categoria=tubos-mangueiras" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-green-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-pipe text-green-500 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Tubos e Mangueiras</h3>
+            </div>
+            <p class="text-xs text-gray-600">Sistemas de condução de fluidos</p>
+          </a>
+          <a href="subprodind.html?categoria=vedantes-perfis" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 border-l-4 border-blue-500">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-circle-notch text-blue-500 text-lg mr-3"></i>
+              <h3 class="text-sm font-semibold text-gray-800">Vedantes e Perfis</h3>
+            </div>
+            <p class="text-xs text-gray-600">Sistemas de vedação industrial</p>
+          </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-main mt-auto bg-gray-800 text-white">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div><h3 class="text-xl font-bold mb-4">Armazém Industrial</h3><p class="text-gray-300 mb-4">Especialistas em produtos industriais e automação.</p></div>
+        <div><h4 class="text-lg font-semibold text-white mb-4">Produtos</h4><ul class="space-y-2 text-gray-300"><li><a href="prodind.html" class="hover:text-white">Produtos Industriais</a></li><li><a href="prodaut.html" class="hover:text-white">Automação Industrial</a></li></ul></div>
+        <div><h4 class="text-lg font-semibold text-white mb-4">Empresa</h4><ul class="space-y-2 text-gray-300"><li><a href="sobre.html" class="hover:text-white">Sobre Nós</a></li><li><a href="contatos.html" class="hover:text-white">Contactos</a></li></ul></div>
+        <div><h4 class="text-lg font-semibold text-white mb-4">Contactos</h4><div class="space-y-3 text-gray-300"><div class="flex items-center"><i class="fas fa-map-marker-alt mr-3 text-blue-400"></i><span>Rua da Indústria, 123<br>3800-123 Aveiro</span></div></div></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mega.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+</body>
+</html>
+
+
+
+

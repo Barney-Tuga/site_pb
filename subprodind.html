@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subcategorias - Armazém Moderno</title>
+  <!DOCTYPE html>
+  <html lang="pt">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Subcategoria Automóvel - Armazém</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body class="flex flex-col min-h-screen bg-gray-50">
+
+    <!-- canonical header -->
+    <header class="header-main sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-4">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg">AI</span>
+          </div>
+          <div>
+              <h1 class="text-2xl font-bold text-gray-800">Armazém Industrial</h1>
+              <p class="text-sm text-gray-600">Produtos Industriais & Automóvel</p>
+          </div>
+        </a>
+
+          <div class="flex-1 max-w-2xl mx-8">
+            <div class="relative">
+              <input id="search" type="text" placeholder="Pesquisar produtos, referências..." class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <button id="menu-toggle" class="lg:hidden text-gray-600 hover:text-blue-600 p-2" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+            <a href="login.html" class="flex items-center space-x-2 text-gray-600 hover:text-blue-600">
+              <i class="fas fa-user"></i>
+              <span class="hidden lg:inline">Conta</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <nav class="header-contact border-t border-blue-400">
+        <div class="container mx-auto px-4">
+          <div class="flex items-center justify-between">
+            <div class="hidden lg:flex items-center space-x-1 relative main-menu" id="desktop-menu">
+              <a href="index.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Home</a>
+              <a href="prodaut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Automóveis</a>
+              <a href="prodind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Indústria</a>
+              <a href="cataut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Automóvel</a>
+              <a href="catind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Indústria</a>
+              <a href="sobre.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Sobre</a>
+              <a href="contatos.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Contacto</a>
+            </div>
+
+            <div class="lg:hidden">
+              <div id="mobile-menu" class="hidden absolute left-0 top-full w-full bg-gray-800 text-white z-50">
+                <div class="px-4 py-3 border-b border-gray-700">
+                  <a href="index.html" class="block py-2">Home</a>
+                  <a href="prodaut.html" class="block py-2">Produtos Automóveis</a>
+                  <a href="prodind.html" class="block py-2">Produtos Indústria</a>
+                  <a href="cataut.html" class="block py-2">Catálogos Automóvel</a>
+                  <a href="catind.html" class="block py-2">Catálogos Indústria</a>
+                  <a href="sobre.html" class="block py-2">Sobre</a>
+                  <a href="contatos.html" class="block py-2">Contacto</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+      <main class="flex-grow py-8">
+          <div class="container mx-auto px-4">
+              <!-- Breadcrumb -->
+              <nav class="flex mb-8" aria-label="Breadcrumb">
+                      <ol class="flex items-center space-x-2 text-sm text-gray-600">
+                              <li><a href="index.html" class="hover:text-blue-600">Home</a></li>
+                              <li><i class="fas fa-chevron-right"></i></li>
+                              <li><a href="prodind.html" class="hover:text-blue-600">Produtos Industriais</a></li>
+                              <li><i class="fas fa-chevron-right"></i></li>
+                              <li><a href="prodaut.html" class="hover:text-blue-600">Automação</a></li>
+                              <li><i class="fas fa-chevron-right"></i></li>
+                              <li class="text-gray-800 font-medium">Controladores</li>
+                      </ol>
+              </nav>
+
+              <h1 class="text-3xl font-bold text-gray-800 mb-2">Controladores Industriais</h1>
+              <p class="text-gray-600 mb-8">Sistemas de controle e automação para processos industriais</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <!-- Subcategoria 1 -->
+                      <a href="produtos.html" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-all duration-300 group">
+                              <div class="flex items-center justify-between mb-4">
+                                      <i class="fas fa-brain text-blue-600 text-2xl group-hover:scale-110 transition-transform"></i>
+                                      <i class="fas fa-arrow-right text-gray-400 group-hover:text-blue-600"></i>
+                              </div>
+                              <h2 class="text-xl font-semibold text-gray-800 mb-2">CLPs</h2>
+                              <p class="text-gray-600">Controladores Lógicos Programáveis de diversas marcas</p>
+                      </a>
+              </div>
+          </div>
+      </main>
+
+    <footer class="footer-main mt-auto bg-gray-800 text-white">
+      <div class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">Armazém Industrial</h3>
+            <p class="text-gray-300 mb-4">Especialistas em produtos industriais e automação.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-white mb-4">Produtos</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li><a href="prodind.html" class="hover:text-white">Produtos Industriais</a></li>
+              <li><a href="prodaut.html" class="hover:text-white">Automação Industrial</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-white mb-4">Empresa</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li><a href="sobre.html" class="hover:text-white">Sobre Nós</a></li>
+              <li><a href="contatos.html" class="hover:text-white">Contactos</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-white mb-4">Contactos</h4>
+            <div class="space-y-3 text-gray-300">
+              <div class="flex items-center">
+                <i class="fas fa-map-marker-alt mr-3 text-blue-400"></i>
+                <span>Rua da Indústria, 123<br>3800-123 Aveiro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/mega.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+  </html>
+
+
+
+

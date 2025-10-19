@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subcategorias Automóveis - PlastiBorracha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+
+  <!-- canonical header -->
+  <header class="header-main sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between py-4">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg">AI</span>
+          </div>
+          <div>
+              <h1 class="text-2xl font-bold text-gray-800">Armazém Industrial</h1>
+              <p class="text-sm text-gray-600">Produtos Industriais & Automóvel</p>
+          </div>
+        </a>
+
+        <div class="flex-1 max-w-2xl mx-8">
+          <div class="relative">
+            <input id="search" type="text" placeholder="Pesquisar produtos, referências..." class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button id="menu-toggle" class="lg:hidden text-gray-600 hover:text-blue-600 p-2" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+          <a href="login.html" class="flex items-center space-x-2 text-gray-600 hover:text-blue-600">
+            <i class="fas fa-user"></i>
+            <span class="hidden lg:inline">Conta</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-contact border-t border-blue-400">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between">
+          <div class="hidden lg:flex items-center space-x-1 relative main-menu" id="desktop-menu">
+            <a href="index.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Home</a>
+            <a href="prodaut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Automóveis</a>
+            <a href="prodind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Indústria</a>
+            <a href="cataut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Automóvel</a>
+            <a href="catind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Indústria</a>
+            <a href="sobre.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Sobre</a>
+            <a href="contatos.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Contacto</a>
+          </div>
+
+          <div class="lg:hidden">
+            <div id="mobile-menu" class="hidden absolute left-0 top-full w-full bg-gray-800 text-white z-50">
+              <div class="px-4 py-3 border-b border-gray-700">
+                <a href="index.html" class="block py-2">Home</a>
+                <a href="prodaut.html" class="block py-2">Produtos Automóveis</a>
+                <a href="prodind.html" class="block py-2">Produtos Indústria</a>
+                <a href="cataut.html" class="block py-2">Catálogos Automóvel</a>
+                <a href="catind.html" class="block py-2">Catálogos Indústria</a>
+                <a href="sobre.html" class="block py-2">Sobre</a>
+                <a href="contatos.html" class="block py-2">Contacto</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow py-8">
+    <div class="container mx-auto px-4">
+      <!-- Breadcrumb dinâmico -->
+      <nav class="flex mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-sm text-gray-600">
+          <li><a href="index.html" class="hover:text-blue-600">Início</a></li>
+          <li><i class="fas fa-chevron-right"></i></li>
+          <li><a href="prodaut.html" class="hover:text-blue-600">Produtos Automóveis</a></li>
+          <li><i class="fas fa-chevron-right"></i></li>
+          <li id="crumb-marca" class="text-gray-800 font-medium">Marca</li>
+        </ol>
+      </nav>
+
+      <h1 id="marca-titulo" class="text-3xl font-bold text-gray-800 mb-2">Modelos</h1>
+      <p id="marca-subtitulo" class="text-gray-600 mb-8">Modelos disponíveis para esta marca</p>
+
+      <!-- Estados -->
+      <div id="loading" class="text-center py-16">
+        <i class="fas fa-spinner fa-spin text-4xl text-blue-600 mb-4"></i>
+        <p class="text-gray-600">Carregando modelos...</p>
+      </div>
+
+      <div id="error" class="hidden text-center py-16">
+        <i class="fas fa-info-circle text-4xl text-blue-600 mb-4"></i>
+        <h2 class="text-xl font-semibold mb-2">Dados Simulados</h2>
+        <p class="text-gray-600">Nenhum modelo encontrado para esta marca.</p>
+        <p class="text-gray-500">Dados em desenvolvimento...</p>
+      </div>
+
+      <div id="results" class="hidden">
+        <div class="flex justify-between items-center mb-6">
+          <span id="results-count" class="text-gray-600">0 modelos encontrados</span>
+        </div>
+        
+        <div id="models-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-main mt-auto bg-gray-800 text-white">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">Armazém Industrial</h3>
+          <p class="text-gray-300 mb-4">Especialistas em produtos industriais e automação.</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Produtos</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="prodind.html" class="hover:text-white">Produtos Industriais</a></li>
+            <li><a href="prodaut.html" class="hover:text-white">Automação Industrial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Empresa</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="sobre.html" class="hover:text-white">Sobre Nós</a></li>
+            <li><a href="contatos.html" class="hover:text-white">Contactos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Contactos</h4>
+          <div class="space-y-3 text-gray-300">
+            <div class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-3 text-blue-400"></i>
+              <span>Rua da Indústria, 123<br>3800-123 Aveiro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dados mock (Live Server)
+    var MOCK = {
+      'ALFA ROMEO': [
+        {id: 1001, nome: 'Giulietta', descricao: 'Hatchback desportivo', combustivel: 'Gasolina', ano_inicio: 2010},
+        {id: 1002, nome: 'Giulia', descricao: 'Berlina desportiva', combustivel: 'Diesel', ano_inicio: 2016},
+        {id: 1003, nome: 'Stelvio', descricao: 'SUV premium', combustivel: 'Gasolina', ano_inicio: 2017}
+      ],
+      'AUDI': [
+        {id: 1, nome: 'A1', descricao: 'Compacto urbano premium', combustivel: 'Gasolina', ano_inicio: 2010},
+        {id: 2, nome: 'A3', descricao: 'Hatchback compacto', combustivel: 'Diesel', ano_inicio: 2012},
+        {id: 3, nome: 'A4', descricao: 'Berlina executiva', combustivel: 'Gasolina', ano_inicio: 2008},
+        {id: 4, nome: 'A6', descricao: 'Berlina de luxo', combustivel: 'Diesel', ano_inicio: 2011},
+        {id: 5, nome: 'Q3', descricao: 'SUV compacto', combustivel: 'Gasolina', ano_inicio: 2015},
+        {id: 6, nome: 'Q5', descricao: 'SUV médio', combustivel: 'Diesel', ano_inicio: 2017}
+      ],
+      'BMW': [
+        {id: 8, nome: 'Série 1', descricao: 'Hatchback premium', combustivel: 'Gasolina', ano_inicio: 2011},
+        {id: 9, nome: 'Série 3', descricao: 'Berlina executiva', combustivel: 'Diesel', ano_inicio: 2012},
+        {id: 10, nome: 'Série 5', descricao: 'Berlina de luxo', combustivel: 'Diesel', ano_inicio: 2010},
+        {id: 11, nome: 'X1', descricao: 'SUV compacto', combustivel: 'Gasolina', ano_inicio: 2015},
+        {id: 12, nome: 'X3', descricao: 'SUV médio', combustivel: 'Diesel', ano_inicio: 2017}
+      ],
+      'CITROEN': [
+        {id: 2001, nome: 'C3', descricao: 'Citadino moderno', combustivel: 'Gasolina', ano_inicio: 2016},
+        {id: 2002, nome: 'C4', descricao: 'Compacto familiar', combustivel: 'Diesel', ano_inicio: 2020},
+        {id: 2003, nome: 'C5 Aircross', descricao: 'SUV confortável', combustivel: 'Diesel', ano_inicio: 2018}
+      ],
+      'FIAT': [
+        {id: 3001, nome: '500', descricao: 'Citadino icónico', combustivel: 'Gasolina', ano_inicio: 2007},
+        {id: 3002, nome: 'Panda', descricao: 'Urbano económico', combustivel: 'Gasolina', ano_inicio: 2011},
+        {id: 3003, nome: 'Tipo', descricao: 'Familiar versátil', combustivel: 'Diesel', ano_inicio: 2015}
+      ],
+      'FORD': [
+        {id: 14, nome: 'Fiesta', descricao: 'Utilitário compacto', combustivel: 'Gasolina', ano_inicio: 2008},
+        {id: 15, nome: 'Focus', descricao: 'Compacto familiar', combustivel: 'Diesel', ano_inicio: 2011},
+        {id: 16, nome: 'Mondeo', descricao: 'Berlina familiar', combustivel: 'Diesel', ano_inicio: 2014},
+        {id: 17, nome: 'Kuga', descricao: 'SUV compacto', combustivel: 'Gasolina', ano_inicio: 2016}
+      ],
+      'HONDA': [
+        {id: 4001, nome: 'Civic', descricao: 'Compacto fiável', combustivel: 'Gasolina', ano_inicio: 2017},
+        {id: 4002, nome: 'CR-V', descricao: 'SUV familiar', combustivel: 'Híbrido', ano_inicio: 2018},
+        {id: 4003, nome: 'Jazz', descricao: 'Citadino prático', combustivel: 'Híbrido', ano_inicio: 2020}
+      ],
+      'HYUNDAI': [
+        {id: 5001, nome: 'i20', descricao: 'Citadino moderno', combustivel: 'Gasolina', ano_inicio: 2020},
+        {id: 5002, nome: 'i30', descricao: 'Compacto familiar', combustivel: 'Diesel', ano_inicio: 2017},
+        {id: 5003, nome: 'Tucson', descricao: 'SUV versátil', combustivel: 'Diesel', ano_inicio: 2021}
+      ],
+      'KIA': [
+        {id: 6001, nome: 'Rio', descricao: 'Citadino eficiente', combustivel: 'Gasolina', ano_inicio: 2017},
+        {id: 6002, nome: 'Ceed', descricao: 'Compacto europeu', combustivel: 'Diesel', ano_inicio: 2018},
+        {id: 6003, nome: 'Sportage', descricao: 'SUV dinâmico', combustivel: 'Diesel', ano_inicio: 2016}
+      ],
+      'MAZDA': [
+        {id: 7001, nome: 'Mazda2', descricao: 'Citadino ágil', combustivel: 'Gasolina', ano_inicio: 2014},
+        {id: 7002, nome: 'Mazda3', descricao: 'Compacto premium', combustivel: 'Gasolina', ano_inicio: 2019},
+        {id: 7003, nome: 'CX-5', descricao: 'SUV elegante', combustivel: 'Diesel', ano_inicio: 2017}
+      ],
+      'MERCEDES': [
+        {id: 8001, nome: 'Classe A', descricao: 'Compacto premium', combustivel: 'Gasolina', ano_inicio: 2018},
+        {id: 8002, nome: 'Classe C', descricao: 'Berlina executiva', combustivel: 'Diesel', ano_inicio: 2014},
+        {id: 8003, nome: 'GLA', descricao: 'SUV compacto', combustivel: 'Gasolina', ano_inicio: 2020}
+      ],
+      'NISSAN': [
+        {id: 9001, nome: 'Micra', descricao: 'Citadino moderno', combustivel: 'Gasolina', ano_inicio: 2017},
+        {id: 9002, nome: 'Qashqai', descricao: 'Crossover pioneiro', combustivel: 'Diesel', ano_inicio: 2014},
+        {id: 9003, nome: 'X-Trail', descricao: 'SUV familiar', combustivel: 'Diesel', ano_inicio: 2014}
+      ],
+      'OPEL': [
+        {id: 10001, nome: 'Corsa', descricao: 'Citadino popular', combustivel: 'Gasolina', ano_inicio: 2019},
+        {id: 10002, nome: 'Astra', descricao: 'Compacto versátil', combustivel: 'Diesel', ano_inicio: 2015},
+        {id: 10003, nome: 'Crossland', descricao: 'Crossover urbano', combustivel: 'Diesel', ano_inicio: 2017}
+      ],
+      'PEUGEOT': [
+        {id: 24, nome: '208', descricao: 'Citadino moderno', combustivel: 'Gasolina', ano_inicio: 2012},
+        {id: 25, nome: '308', descricao: 'Compacto familiar', combustivel: 'Diesel', ano_inicio: 2013},
+        {id: 26, nome: '508', descricao: 'Berlina elegante', combustivel: 'Híbrido', ano_inicio: 2018},
+        {id: 27, nome: '2008', descricao: 'Crossover urbano', combustivel: 'Gasolina', ano_inicio: 2013},
+        {id: 28, nome: '3008', descricao: 'SUV do Ano', combustivel: 'Diesel', ano_inicio: 2016}
+      ],
+      'RENAULT': [
+        {id: 11001, nome: 'Clio', descricao: 'Citadino francês', combustivel: 'Gasolina', ano_inicio: 2019},
+        {id: 11002, nome: 'Megane', descricao: 'Compacto dinâmico', combustivel: 'Diesel', ano_inicio: 2016},
+        {id: 11003, nome: 'Captur', descricao: 'Crossover colorido', combustivel: 'Gasolina', ano_inicio: 2013}
+      ],
+      'SEAT': [
+        {id: 12001, nome: 'Ibiza', descricao: 'Citadino desportivo', combustivel: 'Gasolina', ano_inicio: 2017},
+        {id: 12002, nome: 'Leon', descricao: 'Compacto dinâmico', combustivel: 'Diesel', ano_inicio: 2020},
+        {id: 12003, nome: 'Ateca', descricao: 'SUV espanhol', combustivel: 'Gasolina', ano_inicio: 2016}
+      ],
+      'SKODA': [
+        {id: 13001, nome: 'Fabia', descricao: 'Citadino prático', combustivel: 'Gasolina', ano_inicio: 2021},
+        {id: 13002, nome: 'Octavia', descricao: 'Familiar espaçoso', combustivel: 'Diesel', ano_inicio: 2020},
+        {id: 13003, nome: 'Karoq', descricao: 'SUV compacto', combustivel: 'Gasolina', ano_inicio: 2017}
+      ],
+      'TOYOTA': [
+        {id: 14001, nome: 'Yaris', descricao: 'Híbrido urbano', combustivel: 'Híbrido', ano_inicio: 2020},
+        {id: 14002, nome: 'Corolla', descricao: 'Compacto híbrido', combustivel: 'Híbrido', ano_inicio: 2019},
+        {id: 14003, nome: 'C-HR', descricao: 'Crossover híbrido', combustivel: 'Híbrido', ano_inicio: 2016},
+        {id: 14004, nome: 'RAV4', descricao: 'SUV híbrido', combustivel: 'Híbrido', ano_inicio: 2019}
+      ],
+      'VW': [
+        {id: 19, nome: 'Polo', descricao: 'Citadino compacto', combustivel: 'Gasolina', ano_inicio: 2009},
+        {id: 20, nome: 'Golf', descricao: 'Compacto premium', combustivel: 'Diesel', ano_inicio: 2012},
+        {id: 21, nome: 'Passat', descricao: 'Berlina executiva', combustivel: 'Diesel', ano_inicio: 2014},
+        {id: 22, nome: 'Tiguan', descricao: 'SUV compacto', combustivel: 'Gasolina', ano_inicio: 2016},
+        {id: 23, nome: 'T-Cross', descricao: 'SUV urbano', combustivel: 'Gasolina', ano_inicio: 2019}
+      ],
+      'VOLVO': [
+        {id: 15001, nome: 'XC40', descricao: 'SUV compacto premium', combustivel: 'Gasolina', ano_inicio: 2017},
+        {id: 15002, nome: 'XC60', descricao: 'SUV médio seguro', combustivel: 'Diesel', ano_inicio: 2017},
+        {id: 15003, nome: 'V60', descricao: 'Station Wagon', combustivel: 'Diesel', ano_inicio: 2018}
+      ],
+      'DACIA': [
+        {id: 16001, nome: 'Sandero', descricao: 'Compacto económico', combustivel: 'Gasolina', ano_inicio: 2020},
+        {id: 16002, nome: 'Duster', descricao: 'SUV acessível', combustivel: 'Diesel', ano_inicio: 2021},
+        {id: 16003, nome: 'Logan', descricao: 'Sedan familiar', combustivel: 'GPL', ano_inicio: 2020}
+      ],
+      'CHEVROLET': [
+        {id: 17001, nome: 'Spark', descricao: 'Citadino urbano', combustivel: 'Gasolina', ano_inicio: 2013},
+        {id: 17002, nome: 'Cruze', descricao: 'Sedan médio', combustivel: 'Diesel', ano_inicio: 2011},
+        {id: 17003, nome: 'Captiva', descricao: 'SUV familiar', combustivel: 'Diesel', ano_inicio: 2011}
+      ],
+      'CUPRA': [
+        {id: 18001, nome: 'Formentor', descricao: 'SUV desportivo', combustivel: 'Gasolina', ano_inicio: 2020},
+        {id: 18002, nome: 'León', descricao: 'Hot-hatch', combustivel: 'Gasolina', ano_inicio: 2020},
+        {id: 18003, nome: 'Ateca', descricao: 'SUV performance', combustivel: 'Gasolina', ano_inicio: 2021}
+      ],
+      'DS': [
+        {id: 19001, nome: 'DS 3', descricao: 'Premium compacto', combustivel: 'Gasolina', ano_inicio: 2016},
+        {id: 19002, nome: 'DS 4', descricao: 'Crossover elegante', combustivel: 'Híbrido', ano_inicio: 2021},
+        {id: 19003, nome: 'DS 7', descricao: 'SUV de luxo', combustivel: 'Híbrido', ano_inicio: 2017}
+      ]
+    };
+
+    function getParams() {
+      var p = new URLSearchParams(window.location.search);
+      var marca = (p.get('marca') || '').trim();
+      return { marca: marca };
+    }
+
+    function normalizeBrandKey(marca) {
+      if (!marca) return '';
+      var normalized = marca.replace(/-/g, ' ').trim().toUpperCase();
+      
+      // Mapeamentos especiais
+      var mappings = {
+        'ALFA ROMEO': 'ALFA ROMEO',
+        'LAND ROVER': 'LAND ROVER',
+        'VOLKSWAGEN': 'VW',
+        'DACIA': 'DACIA',
+        'CHEVROLET': 'CHEVROLET', 
+        'CUPRA': 'CUPRA',
+        'DS': 'DS'
+      };
+      
+      return mappings[normalized] || normalized;
+    }
+
+    function setBrandUI(marcaRaw) {
+      var pretty = marcaRaw ? marcaRaw.replace(/-/g, ' ') : '';
+      document.getElementById('crumb-marca').textContent = pretty || 'Marca';
+      document.getElementById('marca-titulo').textContent = 'Modelos ' + (pretty || '');
+      document.getElementById('marca-subtitulo').textContent = 'Modelos disponíveis para ' + (pretty || 'esta marca');
+      if (pretty) document.title = 'Modelos ' + pretty + ' - PlastiBorracha';
+    }
+
+    function show(id) {
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('error').classList.add('hidden');
+      document.getElementById('results').classList.add('hidden');
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function createCard(model) {
+      var card = document.createElement('div');
+      card.className = 'bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer';
+      var combustivel = model.combustivel || 'N/A';
+      var ano = model.ano_inicio || 'N/A';
+      card.innerHTML =
+        '<div class="flex justify-between items-start mb-4">' +
+          '<div>' +
+            '<h3 class="text-lg font-semibold text-gray-800 mb-2">' + model.nome + '</h3>' +
+            '<p class="text-sm text-gray-600">' + (model.descricao || 'Sem descrição') + '</p>' +
+          '</div>' +
+          '<i class="fas fa-car text-blue-600 text-xl"></i>' +
+        '</div>' +
+        '<div class="flex justify-between items-center text-sm text-gray-500">' +
+          '<div class="flex space-x-4">' +
+            '<span><i class="fas fa-calendar mr-1"></i>' + ano + '</span>' +
+            '<span><i class="fas fa-gas-pump mr-1"></i>' + combustivel + '</span>' +
+          '</div>' +
+          '<i class="fas fa-arrow-right text-blue-600"></i>' +
+        '</div>';
+      card.addEventListener('click', function () {
+        window.location.href = 'produto.html?id=' + model.id + '&modelo=' + encodeURIComponent(model.nome);
+      });
+      return card;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var params = getParams();
+      if (!params.marca) { setBrandUI(''); show('error'); return; }
+      setBrandUI(params.marca);
+      show('loading');
+      setTimeout(function () {
+        var key = normalizeBrandKey(params.marca);
+        var models = MOCK[key] || [];
+        if (!models.length) { show('error'); return; }
+        var container = document.getElementById('models-container');
+        container.innerHTML = '';
+        for (var i = 0; i < models.length; i++) container.appendChild(createCard(models[i]));
+        document.getElementById('results-count').textContent = (models.length === 1 ? '1 modelo' : models.length + ' modelos') + ' encontrados';
+        show('results');
+      }, 400);
+    });
+  </script>
+
+  <script src="js/mega.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogos Automóvel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+
+  <!-- canonical header -->
+  <header class="header-main sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between py-4">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg">AI</span>
+          </div>
+          <div>
+              <h1 class="text-2xl font-bold text-gray-800">Armazém Industrial</h1>
+              <p class="text-sm text-gray-600">Produtos Industriais & Automóvel</p>
+          </div>
+        </a>
+
+        <div class="flex-1 max-w-2xl mx-8">
+          <div class="relative">
+            <input id="search" type="text" placeholder="Pesquisar produtos, referências..." class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button id="menu-toggle" class="lg:hidden text-gray-600 hover:text-blue-600 p-2" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+          <a href="login.html" class="flex items-center space-x-2 text-gray-600 hover:text-blue-600">
+            <i class="fas fa-user"></i>
+            <span class="hidden lg:inline">Conta</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-contact border-t border-blue-400">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between">
+          <div class="hidden lg:flex items-center space-x-1 relative main-menu" id="desktop-menu">
+            <a href="index.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Home</a>
+            <a href="prodaut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Automóveis</a>
+            <a href="prodind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Produtos Indústria</a>
+            <a href="cataut.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Automóvel</a>
+            <a href="catind.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Catálogos Indústria</a>
+            <a href="sobre.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Sobre</a>
+            <a href="contatos.html" class="px-4 py-3 text-white hover:bg-blue-700 font-medium">Contacto</a>
+          </div>
+
+          <div class="lg:hidden">
+            <div id="mobile-menu" class="hidden absolute left-0 top-full w-full bg-gray-800 text-white z-50">
+              <div class="px-4 py-3 border-b border-gray-700">
+                <a href="index.html" class="block py-2">Home</a>
+                <a href="prodaut.html" class="block py-2">Produtos Automóveis</a>
+                <a href="prodind.html" class="block py-2">Produtos Indústria</a>
+                <a href="cataut.html" class="block py-2">Catálogos Automóvel</a>
+                <a href="catind.html" class="block py-2">Catálogos Indústria</a>
+                <a href="sobre.html" class="block py-2">Sobre</a>
+                <a href="contatos.html" class="block py-2">Contacto</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-6">Catálogos Automóvel</h2>
+      <!-- Catálogos Gerais -->
+      <div class="mb-8">
+        <h3 class="text-2xl font-semibold mb-4 text-blue-600">Catálogos Gerais</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-pecas.pdf','_blank')">
+            <div class="flex items-center mb-3">
+              <i class="fas fa-file-pdf text-red-500 text-2xl mr-3"></i>
+              <h4 class="font-semibold text-gray-800">Catálogo Peças</h4>
+            </div>
+            <p class="text-sm text-gray-600">Catálogo geral de peças automóveis</p>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-diversos.pdf','_blank')">
+            <div class="flex items-center mb-3">
+              <i class="fas fa-file-pdf text-red-500 text-2xl mr-3"></i>
+              <h4 class="font-semibold text-gray-800">Catálogo Diversos</h4>
+            </div>
+            <p class="text-sm text-gray-600">Produtos diversos para automóveis</p>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-borracha-travao.pdf','_blank')">
+            <div class="flex items-center mb-3">
+              <i class="fas fa-file-pdf text-red-500 text-2xl mr-3"></i>
+              <h4 class="font-semibold text-gray-800">Borracha Travão</h4>
+            </div>
+            <p class="text-sm text-gray-600">Catálogo de borrachas para travões</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogos por Categoria -->
+      <div class="mb-8">
+        <h3 class="text-2xl font-semibold mb-4 text-blue-600">Catálogos Especializados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-molas.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Molas de Painel</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-guarda-vento.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Perfis Guarda-Vento</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-suspensao-pesados.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Suspensão Pesados</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-tubos-silicones.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Tubos Silicone</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-retrovisores.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Retrovisores</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-kits.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Kits Elevadores</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-palas.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Palas Auto/Camião</h4>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300" onclick="window.open('catalogos/automovel/catalogo-vasos.pdf','_blank')">
+            <div class="flex items-center mb-2">
+              <i class="fas fa-file-pdf text-red-500 text-xl mr-2"></i>
+              <h4 class="font-medium text-gray-800">Vasos</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogos por Marca -->
+      <div class="mb-8">
+        <h3 class="text-2xl font-semibold mb-4 text-blue-600">Catálogos por Marca</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-alfa-romeo.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Alfa Romeo</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-audi.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Audi</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-austin.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Austin</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-bmw.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">BMW</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-citroen.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Citroën</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-daf.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">DAF</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-fiat.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Fiat</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-ford.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Ford</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-honda.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Honda</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-hyundai.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Hyundai</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-isuzu.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Isuzu</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-iveco.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Iveco</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-jeep.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Jeep</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-lancia.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Lancia</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-land-rover.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Land Rover</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-ligier.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Ligier</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-man.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">MAN</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-mazda.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Mazda</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-mercedes.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Mercedes</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-mercedes-camiao.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Mercedes Camiões</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-mitsubishi.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Mitsubishi</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-nissan.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Nissan</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-opel.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Opel</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-peugeot.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Peugeot</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-renault.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Renault</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-scania.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Scania</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-seat.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Seat</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-skoda.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Škoda</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-smart.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Smart</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-suzuki.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Suzuki</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-toyota.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Toyota</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-vw.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Volkswagen</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-volvo.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Volvo</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-dynapac.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Dynapac</h4>
+          </div>
+          
+          <div class="bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition-all duration-300 text-center" onclick="window.open('catalogos/automovel/marcas/catalogo-galeras.pdf','_blank')">
+            <i class="fas fa-file-pdf text-red-500 text-lg mb-2"></i>
+            <h4 class="font-medium text-sm">Galera</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-main mt-auto bg-gray-800 text-white">
+    <div class="container mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">Armazém Industrial</h3>
+          <p class="text-gray-300 mb-4">Especialistas em produtos industriais e automação.</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Produtos</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="prodind.html" class="hover:text-white">Produtos Industriais</a></li>
+            <li><a href="prodaut.html" class="hover:text-white">Automaçã o Industrial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Empresa</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="sobre.html" class="hover:text-white">Sobre Nós</a></li>
+            <li><a href="contatos.html" class="hover:text-white">Contactos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Contactos</h4>
+          <div class="space-y-3 text-gray-300">
+            <div class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-3 text-blue-400"></i>
+              <span>Rua da Indústria, 123<br>3800-123 Aveiro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mega.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
